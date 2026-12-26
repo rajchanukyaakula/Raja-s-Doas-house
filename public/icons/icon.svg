@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="54" fill="#2A0D0D"/>
+  <rect x="14" y="14" width="228" height="228" rx="44" fill="none" stroke="#D4AF37" stroke-width="2" stroke-opacity="0.45"/>
+  <!-- Subtle lotus ring -->
+  <g transform="translate(128 128)" opacity="0.16" fill="none" stroke="#F9C91C" stroke-width="2">
+    <circle r="76"/>
+    <ellipse rx="28" ry="74"/>
+    <ellipse rx="28" ry="74" transform="rotate(45)"/>
+    <ellipse rx="28" ry="74" transform="rotate(90)"/>
+    <ellipse rx="28" ry="74" transform="rotate(135)"/>
+  </g>
+  <!-- Raja's Script Mark -->
+  <text x="128" y="88" text-anchor="middle" fill="#FDF8EE" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="38">Raja’s</text>
+  <!-- DOSA smiley bowl icon -->
+  <g transform="translate(128 148)">
+    <circle r="38" fill="#FDF8EE"/>
+    <circle r="27" fill="#E85D2A"/>
+    <circle cx="-9" cy="-4" r="3.4" fill="#FDF8EE"/>
+    <circle cx="9" cy="-4" r="3.4" fill="#FDF8EE"/>
+    <path d="M -11 7 Q 0 18 11 7" fill="none" stroke="#FDF8EE" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+  <!-- Gold underline accent -->
+  <rect x="74" y="206" width="108" height="6" rx="3" fill="#F9C91C"/>
+</svg>

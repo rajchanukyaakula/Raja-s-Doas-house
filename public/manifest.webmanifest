@@ -1,0 +1,23 @@
+{
+  "name": "Raja's Dosa House",
+  "short_name": "Raja's Dosa",
+  "description": "100% Pure Vegetarian South Indian Tiffins & Smart Card Membership — Est. 2023",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2A0D0D",
+  "theme_color": "#2A0D0D",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "My Smart Card", "url": "/smart-card" },
+    { "name": "Explore Menu", "url": "/menu" },
+    { "name": "Cashier POS", "url": "/cashier" }
+  ]
+}

@@ -1,0 +1,14 @@
+# Runtime SQLite database (created automatically by server.py)
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment & OS files
+.env
+.DS_Store
+*.log
