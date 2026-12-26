@@ -69,8 +69,8 @@ const MENU_CHAPTERS = [
     title: 'Ravva & Pesarattu',
     range: '₹80 – ₹160',
     timing: 'All Day',
-    desc: 'Crisp green-gram Andhra pesarattu, lacy onion ravva, and soft golden utappam fresh off cast iron.',
-    image: '/images/hero-dosa.jpg',
+    desc: 'Crisp green-gram Andhra pesarattu and lacy golden onion ravva dosa fresh off cast iron.',
+    image: '/images/ravva-pesarattu.jpg',
     cat: 'dosas',
   },
   {
@@ -84,21 +84,30 @@ const MENU_CHAPTERS = [
   },
   {
     num: '05',
-    title: 'Mini Tiffin & Evening Plates',
-    range: '₹35 – ₹180',
-    timing: 'Morning / Evening',
-    desc: 'Complete ₹180 Mini Tiffin platter, morning pooris, evening chapathi, parota, and chole puri.',
-    image: '/images/ghee-pongal.jpg',
+    title: 'Mini Tiffin Platter',
+    range: '₹180 · Special',
+    timing: 'Morning Only',
+    desc: 'One dosa, one idly, one vada, pure ghee pongal, and one poori served with chutneys and sambar.',
+    image: '/images/mini-tiffin.jpg',
     cat: 'tiffin-specials',
   },
   {
     num: '06',
-    title: 'Filter Coffee & Cool Drinks',
-    range: '₹10 – ₹40',
+    title: 'Filter Coffee',
+    range: '₹10 – ₹20',
     timing: 'All Day',
-    desc: 'Velvety brass-davara filter coffee, strong single tea, badam milk, and chilled buttermilk.',
-    image: '/images/hero-dosa.jpg',
+    desc: 'Velvety brass-davara filter coffee, strong single tea, and warm badam milk.',
+    image: '/images/filter-coffee.jpg',
     cat: 'tea-coffee',
+  },
+  {
+    num: '07',
+    title: 'Cool Drinks',
+    range: '₹20 – ₹40',
+    timing: 'All Day',
+    desc: 'Chilled spiced buttermilk (majjiga), cool saffron badam milk, and highway refreshments.',
+    image: '/images/cool-drinks.jpg',
+    cat: 'cool-drinks',
   },
 ];
 
@@ -148,7 +157,7 @@ export function renderHomeView(ctx) {
               <em>Cast-Iron</em> Craft.
             </h1>
             <p class="arch-hero-sub">
-              Pure vegetarian South Indian tiffins served in focused daily batches — from dawn Pongal to late-evening dosas.
+              Pure vegetarian South Indian tiffins served fresh every morning and evening — from ghee pongal to crisp hot dosas.
             </p>
             <div class="arch-hero-actions">
               <a href="/menu" data-nav="/menu" class="btn btn--turmeric btn--sm">Explore Menu</a>
@@ -171,11 +180,11 @@ export function renderHomeView(ctx) {
             <div data-reveal>
               <div class="eyebrow">01 · The House Standard</div>
               <h2 class="rdh-manifesto-title">
-                Two Daily Batches.<br/>
-                <em>Zero Shortcuts.</em>
+                Fresh Tiffins,<br/>
+                <em>Served With Warmth.</em>
               </h2>
               <p class="lead-copy" style="max-width:44ch;margin-top:1.4rem;">
-                Opened in 2023 in Allagadda, Raja’s Dosa House treats everyday breakfast with quiet seriousness — overnight fermented batter, real aromatic desi ghee, hand-roasted gun-powder podi, and fresh chutneys poured throughout morning and evening service.
+                Every morning and evening at Raja’s Dosa House in Allagadda, we prepare pure vegetarian South Indian tiffins from naturally fermented batter, pure desi ghee, house-roasted podi, and fresh chutneys.
               </p>
 
               <div class="pull-stat-row">
@@ -324,7 +333,7 @@ export function renderHomeView(ctx) {
             <div class="chapters-progress">
               <span>01 · Pongal</span>
               <div class="chapters-progress-bar"><div class="chapters-progress-fill"></div></div>
-              <span>06 · Coffee &amp; Drinks</span>
+              <span>07 · Cool Drinks</span>
             </div>
           </div>
         </div>
@@ -340,7 +349,7 @@ export function renderHomeView(ctx) {
               One card.<br/><em>10% off every bill.</em>
             </h2>
             <p class="lead-copy" style="color:rgba(253,248,238,0.78);max-width:44ch;">
-              Register in 15 seconds for your personal RDH-XXXX digital membership card. Present it at the counter — the moment our cashier records your bill, your visits and total savings update live on your screen.
+              Register in 15 seconds for your personal RDH-XXXX digital Smart Card, or enter your 10-digit mobile number anytime to view your card and total visits.
             </p>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem;margin-top:2rem;">
               <a href="/smart-card" data-nav="/smart-card" class="btn btn--turmeric btn--lg">Claim Free Smart Card</a>
@@ -385,7 +394,7 @@ export function renderHomeView(ctx) {
             <div class="rdh-rating-num tabular">${escapeHtml(rating.value)}<span>/5</span></div>
             <div style="font-size:0.86rem;color:var(--muted);">${escapeHtml(rating.count)}</div>
             <div style="font-size:0.74rem;color:var(--muted);margin-top:0.5rem;">
-              ${rating.verified ? 'Verified Google Business rating.' : 'Public Justdial listing figure shown. Connect verified Google reviews inside Admin Settings.'}
+              ${rating.verified ? 'Verified Google Business rating.' : 'Public Justdial listing figure shown.'}
             </div>
           </div>
 

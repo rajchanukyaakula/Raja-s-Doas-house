@@ -16,8 +16,8 @@
     }
   ],
   "shortcuts": [
-    { "name": "My Smart Card", "url": "/smart-card" },
+    { "name": "Check Smart Card", "url": "/smart-card" },
     { "name": "Explore Menu", "url": "/menu" },
-    { "name": "Cashier POS", "url": "/cashier" }
+    { "name": "Visit Us", "url": "/contact" }
   ]
 }

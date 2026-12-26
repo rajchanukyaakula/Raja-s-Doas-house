@@ -61,7 +61,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body.mode-cashier,
 body.mode-admin {
   background-color: var(--ivory);
 }
@@ -375,7 +374,7 @@ a {
 .rdh-logo--intro { width: clamp(250px, 42vw, 460px); }
 .rdh-logo--card { width: 170px; }
 .rdh-logo--footer { width: 220px; }
-.rdh-logo--cashier { width: 158px; }
+.rdh-logo--admin { width: 158px; }
 
 /* ============================================================================
    ORGANIC INTRO SPLASH OVERLAY
@@ -504,10 +503,21 @@ a {
 }
 
 .site-header.is-light {
-  color: var(--ink);
-  background: rgba(253, 248, 238, 0.92);
+  color: var(--obsidian);
+  background: rgba(253, 248, 238, 0.96);
   backdrop-filter: blur(12px);
   border-bottom-color: var(--ivory-line);
+}
+.site-header.is-light .nav-link,
+.site-header.is-light .nav-staff-link {
+  color: var(--obsidian);
+  opacity: 0.88;
+}
+.site-header.is-light .nav-link:hover,
+.site-header.is-light .nav-link.is-active,
+.site-header.is-light .nav-staff-link:hover {
+  opacity: 1;
+  color: var(--obsidian);
 }
 
 .site-header.is-scrolled {
@@ -1522,18 +1532,19 @@ a {
   min-width: 520px;
 }
 .editorial-table th {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
-  padding: 0.9rem 0.75rem;
+  padding: 0.85rem 0.55rem;
   border-bottom: 1.5px solid var(--obsidian);
+  white-space: nowrap;
 }
 .editorial-table td {
-  padding: 1.05rem 0.75rem;
+  padding: 0.95rem 0.55rem;
   border-bottom: 1px solid var(--ivory-line);
-  font-size: 0.94rem;
+  font-size: 0.9rem;
 }
 .editorial-table tr.is-new {
   animation: rowSlideIn 0.45s var(--ease-cinematic) both;

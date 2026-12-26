@@ -43,7 +43,7 @@ MENU_ITEMS = [
     {"num": 21, "name": "Ghee Paneer Dosa", "price": 190, "category": "dosas", "timing": "all", "featured": False},
     {"num": 22, "name": "Set Dosa", "price": 90, "category": "dosas", "timing": "all", "featured": False},
     {"num": 23, "name": "Ghee Set Dosa", "price": 140, "category": "dosas", "timing": "all", "featured": False},
-    {"num": 24, "name": "Ravva Dosa", "price": 80, "category": "dosas", "timing": "all", "featured": False},
+    {"num": 24, "name": "Ravva Dosa", "price": 80, "category": "dosas", "timing": "all", "featured": True, "badge": "Lacy Crisp Classic", "editorial_note": "Crisp perforated semolina ravva dosa alongside vibrant green-gram Andhra pesarattu, served with coconut chutney, fiery ginger chutney, and steaming sambar.", "image": "/images/ravva-pesarattu.jpg"},
     {"num": 25, "name": "Ghee Ravva Dosa", "price": 130, "category": "dosas", "timing": "all", "featured": False},
     {"num": 26, "name": "Onion Ravva Dosa", "price": 90, "category": "dosas", "timing": "all", "featured": False},
     {"num": 27, "name": "Ghee Onion Ravva Dosa", "price": 140, "category": "dosas", "timing": "all", "featured": False},
@@ -97,7 +97,7 @@ MENU_ITEMS = [
 
     # --- TEA & COFFEE (65–71) ---
     {"num": 65, "name": "Tea", "price": 15, "category": "tea-coffee", "timing": "all", "featured": False},
-    {"num": 66, "name": "Filter Coffee", "price": 20, "category": "tea-coffee", "timing": "all", "featured": True, "badge": "House Brew", "editorial_note": "Freshly pressed South Indian decoction blended with farm milk and pulled high between gleaming brass davara tumblers for a thick, velvety froth.", "image": "/images/ghee-pongal.jpg"},
+    {"num": 66, "name": "Filter Coffee", "price": 20, "category": "tea-coffee", "timing": "all", "featured": True, "badge": "House Brew", "editorial_note": "Freshly pressed South Indian decoction blended with farm milk and pulled high between gleaming brass davara tumblers for a thick, velvety froth.", "image": "/images/filter-coffee.jpg"},
     {"num": 67, "name": "Boost", "price": 20, "category": "tea-coffee", "timing": "all", "featured": False},
     {"num": 68, "name": "Horlicks", "price": 20, "category": "tea-coffee", "timing": "all", "featured": False},
     {"num": 69, "name": "Badam Milk", "price": 20, "category": "tea-coffee", "timing": "all", "featured": False},
@@ -108,10 +108,10 @@ MENU_ITEMS = [
     {"num": 72, "name": "Water Bottle", "price": 20, "category": "cool-drinks", "timing": "all", "featured": False},
     {"num": 73, "name": "Cool Water Bottle", "price": 25, "category": "cool-drinks", "timing": "all", "featured": False},
     {"num": 74, "name": "Cool Drink", "price": 25, "category": "cool-drinks", "timing": "all", "featured": False},
-    {"num": 75, "name": "Butter Milk", "price": 35, "category": "cool-drinks", "timing": "all", "featured": False},
+    {"num": 75, "name": "Butter Milk", "price": 35, "category": "cool-drinks", "timing": "all", "featured": True, "badge": "Chilled Refreshment", "editorial_note": "Cool spiced buttermilk (majjiga) tempered with curry leaves, roasted cumin, and ginger alongside chilled saffron badam milk.", "image": "/images/cool-drinks.jpg"},
     {"num": 76, "name": "Maaza / Pulpy", "price": 30, "category": "cool-drinks", "timing": "all", "featured": False},
     {"num": 77, "name": "Cool Badam Milk", "price": 40, "category": "cool-drinks", "timing": "all", "featured": False},
 
     # --- SPECIAL PLATTER ---
-    {"num": 78, "name": "Mini Tiffin", "price": 180, "category": "tiffin-specials", "timing": "morning", "featured": True, "badge": "The Complete Platter", "editorial_note": "A curated morning celebration on one plate: mini masala dosa, ghee pongal, idli, medu vada, golden poori, house chutneys, and steaming sambar.", "image": "/images/sambar-idly-vada.jpg", "code_label": "SPECIAL"},
+    {"num": 78, "name": "Mini Tiffin", "price": 180, "category": "tiffin-specials", "timing": "morning", "featured": True, "badge": "The Complete Platter", "editorial_note": "One golden folded dosa, one soft steamed idli, one crisp medu vada, a brass bowl of pure ghee pongal, and one puffed poori — served with coconut chutney, ginger chutney, and steaming sambar.", "image": "/images/mini-tiffin.jpg", "code_label": "SPECIAL"},
 ]

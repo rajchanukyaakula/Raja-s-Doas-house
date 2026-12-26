@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rdh-shell-v6';
+const CACHE_NAME = 'rdh-shell-v10';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
@@ -9,11 +9,16 @@ const STATIC_ASSETS = [
   '/js/motion.js',
   '/js/api.js',
   '/js/qr.js',
-  '/js/charts.js',
+  '/js/views/public.js',
+  '/js/views/smartcard.js',
   '/images/hero-dosa.jpg',
   '/images/ghee-pongal.jpg',
   '/images/ghee-kaju-podi.jpg',
   '/images/sambar-idly-vada.jpg',
+  '/images/ravva-pesarattu.jpg',
+  '/images/mini-tiffin.jpg',
+  '/images/filter-coffee.jpg',
+  '/images/cool-drinks.jpg',
   '/images/tirumala-highway.jpg',
 ];
 
@@ -36,12 +41,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
-
   const url = new URL(request.url);
-  // Never cache API calls or SSE realtime stream
   if (url.pathname.startsWith('/api/')) return;
-
-  // Navigation requests: network first with offline SPA fallback
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -54,8 +55,6 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-
-  // Static assets: stale-while-revalidate
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)

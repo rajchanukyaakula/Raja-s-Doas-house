@@ -1,32 +1,34 @@
-/* REST API helper + real-time Server-Sent Events (SSE) client */
+/* REST API helper + private Smart Card token + non-PII SSE client */
 
-const TOKEN_STORAGE_KEY = 'rdh_staff_token';
-const MEMBER_CODE_KEY = 'rdh_member_code';
+const ADMIN_TOKEN_KEY = 'rdh_admin_token';
+const CARD_TOKEN_KEY = 'rdh_card_token_private';
 
 export function getStoredToken() {
-  try { return sessionStorage.getItem(TOKEN_STORAGE_KEY) || ''; } catch { return ''; }
+  try { return sessionStorage.getItem(ADMIN_TOKEN_KEY) || ''; } catch { return ''; }
 }
 export function setStoredToken(token) {
   try {
-    if (token) sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
-    else sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    if (token) sessionStorage.setItem(ADMIN_TOKEN_KEY, token);
+    else sessionStorage.removeItem(ADMIN_TOKEN_KEY);
   } catch { /* ignore */ }
 }
 
-export function getSavedMemberCode() {
-  try { return localStorage.getItem(MEMBER_CODE_KEY) || ''; } catch { return ''; }
+export function getSavedCardToken() {
+  try { return localStorage.getItem(CARD_TOKEN_KEY) || ''; } catch { return ''; }
 }
-export function setSavedMemberCode(code) {
+export function setSavedCardToken(token) {
   try {
-    if (code) localStorage.setItem(MEMBER_CODE_KEY, code);
-    else localStorage.removeItem(MEMBER_CODE_KEY);
+    if (token) localStorage.setItem(CARD_TOKEN_KEY, token);
+    else localStorage.removeItem(CARD_TOKEN_KEY);
   } catch { /* ignore */ }
 }
 
 export async function apiRequest(url, options = {}) {
   const headers = { 'Accept': 'application/json', ...(options.headers || {}) };
-  const token = getStoredToken();
-  if (token) headers['Authorization'] = `Bearer ${token}`;
+  const adminToken = getStoredToken();
+  if (adminToken) headers['Authorization'] = `Bearer ${adminToken}`;
+  const cardToken = getSavedCardToken();
+  if (cardToken) headers['X-Card-Token'] = cardToken;
   if (options.body && typeof options.body !== 'string') {
     headers['Content-Type'] = 'application/json';
     options.body = JSON.stringify(options.body);
@@ -49,7 +51,7 @@ export async function apiRequest(url, options = {}) {
 }
 
 /**
- * Single shared SSE realtime connection across the entire SPA.
+ * Shared SSE realtime connection receiving strictly non-PII invalidation signals.
  */
 class RealtimeClient {
   constructor() {
@@ -73,14 +75,12 @@ class RealtimeClient {
       this.emitStatus(false);
     };
 
-    for (const eventName of ['transaction.created', 'member.created', 'member.updated', 'settings.updated']) {
-      es.addEventListener(eventName, (ev) => {
-        try {
-          const payload = JSON.parse(ev.data);
-          this.emit(eventName, payload);
-        } catch { /* ignore malformed frame */ }
-      });
-    }
+    es.addEventListener('data.updated', (ev) => {
+      try {
+        const payload = JSON.parse(ev.data);
+        this.emit('data.updated', payload);
+      } catch { /* ignore */ }
+    });
   }
 
   on(eventName, fn) {
