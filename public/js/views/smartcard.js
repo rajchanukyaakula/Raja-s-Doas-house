@@ -3,6 +3,7 @@
 import { escapeHtml, formatDateShort, renderLogo, renderOrganicFlower, renderVegMark } from '../brand.js';
 import { apiRequest, realtime } from '../api.js';
 import { animateNumber } from '../motion.js';
+import { checkProximityWelcome, clearSavedSmartCardLocal, saveSmartCardLocally } from '../geo.js';
 
 function renderPhysicalCard(member, { entering = true } = {}) {
   const code = member ? member.rdh_code : 'RDH-XXXX';
@@ -86,7 +87,7 @@ export function renderSmartCardView(ctx) {
       <section class="section section--ivory">
         <div class="container">
           ${member ? `
-            <div style="max-width:420px;margin:0 auto;text-align:center;padding:2.5rem 2rem;background:var(--white);border:1px solid var(--ivory-line);border-top:3px solid var(--brass);">
+            <div style="max-width:440px;margin:0 auto;text-align:center;padding:2.5rem 2rem;background:var(--white);border:1px solid var(--ivory-line);border-top:3px solid var(--brass);">
               <div class="eyebrow" style="margin-bottom:0.6rem;">Total Restaurant Visits</div>
               <div class="tabular" id="sc-stat-visits" data-num-current="0"
                    style="font-family:var(--font-display);font-size:clamp(4rem,8vw,6rem);line-height:1;color:var(--obsidian);">
@@ -94,6 +95,10 @@ export function renderSmartCardView(ctx) {
               </div>
               <div style="margin-top:0.85rem;font-family:var(--font-editorial);font-style:italic;font-size:1.3rem;color:var(--muted);">
                 ${member.total_visits === 1 ? '1 visit recorded at Raja’s Dosa House' : `${escapeHtml(member.total_visits)} visits recorded at Raja’s Dosa House`}
+              </div>
+              <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.65rem;justify-content:center;">
+                <button type="button" class="btn btn--turmeric btn--sm" id="sc-nearby-btn">Enable 25 km Nearby Welcome</button>
+                <a href="${escapeHtml(ctx.config.settings.maps_url || 'https://maps.app.goo.gl/6GXgKjv6sKGawoWX6')}" target="_blank" rel="noopener noreferrer" class="btn btn--outline-dark btn--sm">Directions ↗</a>
               </div>
             </div>
           ` : `
@@ -178,15 +183,19 @@ export function openRegistrationModal(ctx, { source = 'web' } = {}) {
         body: { full_name: fullName, mobile, source },
       });
       ctx.smartCardMember = res.member;
+      saveSmartCardLocally(res.member);
       close();
       ctx.toast(`Welcome! Your Smart Card ${res.member.rdh_code} is ready.`, 'success');
       ctx.rerenderCurrentView();
+      setTimeout(() => checkProximityWelcome(ctx, { force: false }), 600);
     } catch (err) {
       if (err.code === 'already_registered' && err.payload?.member) {
         ctx.smartCardMember = err.payload.member;
+        saveSmartCardLocally(err.payload.member);
         close();
         ctx.toast(`Found your existing card ${err.payload.member.rdh_code}.`, 'info');
         ctx.rerenderCurrentView();
+        setTimeout(() => checkProximityWelcome(ctx, { force: false }), 600);
       } else {
         feedback.innerHTML = `<div class="form-error">${escapeHtml(err.message)}</div>`;
       }
@@ -207,8 +216,12 @@ export async function bindSmartCardView(root, ctx, { autoOpenRegister = false, s
 
   root.querySelector('#open-register-btn')?.addEventListener('click', () => openRegistrationModal(ctx, { source }));
   root.querySelector('#sc-clear-btn')?.addEventListener('click', () => {
+    clearSavedSmartCardLocal();
     ctx.smartCardMember = null;
     ctx.rerenderCurrentView();
+  });
+  root.querySelector('#sc-nearby-btn')?.addEventListener('click', () => {
+    checkProximityWelcome(ctx, { force: true });
   });
 
   const form = root.querySelector('#sc-check-form');
@@ -223,7 +236,9 @@ export async function bindSmartCardView(root, ctx, { autoOpenRegister = false, s
         body: { mobile },
       });
       ctx.smartCardMember = res.member;
+      saveSmartCardLocally(res.member);
       ctx.rerenderCurrentView();
+      setTimeout(() => checkProximityWelcome(ctx, { force: false }), 500);
     } catch (err) {
       errEl.textContent = err.message;
     }

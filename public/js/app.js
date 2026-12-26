@@ -13,6 +13,7 @@ import {
   renderMenuView,
 } from './views/public.js';
 import { bindSmartCardView, renderSmartCardView } from './views/smartcard.js';
+import { checkProximityWelcome, getSavedSmartCardLocal } from './geo.js';
 
 const headerEl = document.getElementById('site-header');
 const drawerEl = document.getElementById('mobile-drawer');
@@ -155,10 +156,11 @@ function renderChrome(pathname) {
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Smart Card</h4>
+          <h4>Smart Card &amp; Maps</h4>
           <ul>
             <li><a href="/smart-card" data-nav="/smart-card">Check My Card</a></li>
             <li><a href="/qr" data-nav="/qr">Register New Card</a></li>
+            <li><a href="${escapeHtml(s.maps_url || 'https://maps.app.goo.gl/6GXgKjv6sKGawoWX6')}" target="_blank" rel="noopener noreferrer">Google Maps Directions ↗</a></li>
           </ul>
         </div>
       </div>
@@ -232,7 +234,7 @@ async function renderRoute({ scrollTop = false } = {}) {
   if (scrollTop) window.scrollTo({ top: 0, behavior: 'auto' });
 
   if (pathname === '/') {
-    bindHomeView(mainEl, ctx);
+    activeViewCleanup = bindHomeView(mainEl, ctx);
   } else if (pathname === '/menu') {
     bindMenuView(mainEl, ctx);
   } else if (pathname === '/contact') {
@@ -280,6 +282,11 @@ async function boot() {
   } catch { /* fallback defaults */ }
 
   await renderRoute({ scrollTop: false });
+
+  // Automatically welcome saved Smart Card members within 25 km of the restaurant
+  if (getSavedSmartCardLocal()) {
+    setTimeout(() => checkProximityWelcome(ctx, { force: false }), 1600);
+  }
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => undefined);

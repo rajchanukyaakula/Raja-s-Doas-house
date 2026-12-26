@@ -223,40 +223,50 @@ export function renderHomeView(ctx) {
         </div>
       </section>
 
-      <!-- ==================== 3. ORIGINAL INTERACTIVE "ON THE HOT TAWA" TRIO ==================== -->
-      <section class="rdh-trio-section">
-        <div class="container">
-          <div class="rdh-trio-header" data-reveal>
-            <div>
-              <div class="eyebrow">02 · On The Hot Tawa</div>
-              <h2 class="display-lg" style="margin-top:0.65rem;">
-                Three plates that define <em>the morning.</em>
-              </h2>
-            </div>
-            <div class="rdh-trio-tabs" role="tablist" aria-label="Signature dishes">
-              ${SIGNATURE_TRIO.map((d, i) => `
-                <button type="button" role="tab" aria-selected="${i === 0}" data-trio-idx="${i}"
-                        class="rdh-trio-tab ${i === 0 ? 'is-active' : ''}">
-                  <span class="tabular">${d.idx}</span> ${escapeHtml(d.name)}
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="rdh-trio-stage" id="trio-stage">
-            <div class="rdh-trio-arch-photo">
-              <img id="trio-img" src="${escapeHtml(firstDish.image)}" alt="${escapeHtml(firstDish.name)}" />
-            </div>
-            <div class="rdh-trio-copy" id="trio-copy">
-              <div class="eyebrow" style="color:var(--terracotta);" id="trio-tag">${escapeHtml(firstDish.tag)}</div>
-              <h3 class="rdh-trio-name" id="trio-name">${escapeHtml(firstDish.name)}</h3>
-              <div class="rdh-trio-meta">
-                <strong class="tabular" id="trio-price">${escapeHtml(firstDish.price)}</strong>
-                <span id="trio-timing">${escapeHtml(firstDish.timing)}</span>
+      <!-- ==================== 3. SCROLL-DRIVEN "ON THE HOT TAWA" TRIO ==================== -->
+      <section class="rdh-trio-track" aria-label="Three plates that define the morning">
+        <div class="rdh-trio-sticky">
+          <div class="container">
+            <div class="rdh-trio-header">
+              <div>
+                <div class="eyebrow">02 · On The Hot Tawa</div>
+                <h2 class="display-lg" style="margin-top:0.65rem;">
+                  Three plates that define <em>the morning.</em>
+                </h2>
               </div>
-              <p class="lead-copy" id="trio-desc" style="max-width:44ch;">${escapeHtml(firstDish.desc)}</p>
-              <div style="margin-top:2rem;">
-                ${renderArrowLink({ href: '/menu', label: 'Explore full 78-item menu' })}
+              <div class="rdh-trio-tabs" role="tablist" aria-label="Signature dishes">
+                ${SIGNATURE_TRIO.map((d, i) => `
+                  <button type="button" role="tab" aria-selected="${i === 0}" data-trio-idx="${i}"
+                          class="rdh-trio-tab ${i === 0 ? 'is-active' : ''}">
+                    <span class="tabular">${d.idx}</span> ${escapeHtml(d.name)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="rdh-trio-stage" id="trio-stage" data-trio-data='${escapeHtml(JSON.stringify(SIGNATURE_TRIO))}'>
+              <div class="rdh-trio-arch-photo">
+                ${SIGNATURE_TRIO.map((d, i) => `
+                  <img class="rdh-trio-img-layer ${i === 0 ? 'is-active' : ''}" data-trio-img="${i}"
+                       src="${escapeHtml(d.image)}" alt="${escapeHtml(d.name)}" />
+                `).join('')}
+              </div>
+              <div class="rdh-trio-copy" id="trio-copy">
+                <div class="eyebrow" style="color:var(--terracotta);" id="trio-tag">${escapeHtml(firstDish.tag)}</div>
+                <h3 class="rdh-trio-name" id="trio-name">${escapeHtml(firstDish.name)}</h3>
+                <div class="rdh-trio-meta">
+                  <strong class="tabular" id="trio-price">${escapeHtml(firstDish.price)}</strong>
+                  <span id="trio-timing">${escapeHtml(firstDish.timing)}</span>
+                </div>
+                <p class="lead-copy" id="trio-desc" style="max-width:44ch;">${escapeHtml(firstDish.desc)}</p>
+                <div style="margin-top:2rem;">
+                  ${renderArrowLink({ href: '/menu', label: 'Explore full 78-item menu' })}
+                </div>
+                <div class="rdh-trio-progress" aria-hidden="true">
+                  <span class="tabular" id="trio-step-num">01 / 03</span>
+                  <div class="rdh-trio-progress-bar"><div class="rdh-trio-progress-fill" id="trio-progress-fill"></div></div>
+                  <span class="rdh-trio-scroll-label">Scroll to switch</span>
+                </div>
               </div>
             </div>
           </div>
@@ -282,8 +292,12 @@ export function renderHomeView(ctx) {
               <span>Evening 4:30–9:30</span>
               <span>Parcel +₹${escapeHtml(settings.parcel_charge)}</span>
             </div>
-            <div style="margin-top:1.75rem;">
-              ${renderArrowLink({ href: '/contact', label: 'Hours & directions', onDark: true })}
+            <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;">
+              <a href="${escapeHtml(settings.maps_url || 'https://maps.app.goo.gl/6GXgKjv6sKGawoWX6')}" target="_blank" rel="noopener noreferrer" class="rdh-link-arrow rdh-link-arrow--dark">
+                <span class="rdh-link-text">Open in Google Maps</span>
+                <span class="rdh-link-glyph" aria-hidden="true">↗</span>
+              </a>
+              ${renderArrowLink({ href: '/contact', label: 'Hours & address', onDark: true })}
             </div>
           </div>
         </div>
@@ -405,11 +419,11 @@ export function renderHomeView(ctx) {
             </h2>
             <p class="lead-copy" style="max-width:46ch;margin-bottom:2rem;">
               ${escapeHtml(settings.hours_morning)} &nbsp;·&nbsp; ${escapeHtml(settings.hours_evening)}<br/>
-              ${escapeHtml(settings.address)}
+              <a href="${escapeHtml(settings.maps_url || 'https://maps.app.goo.gl/6GXgKjv6sKGawoWX6')}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--obsidian);">${escapeHtml(settings.address)}</a>
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:1rem;">
               <a href="/menu" data-nav="/menu" class="btn btn--maroon btn--lg">Explore Full Menu</a>
-              <a href="/contact" data-nav="/contact" class="btn btn--outline-dark btn--lg">Get Directions</a>
+              <a href="${escapeHtml(settings.maps_url || 'https://maps.app.goo.gl/6GXgKjv6sKGawoWX6')}" target="_blank" rel="noopener noreferrer" class="btn btn--turmeric btn--lg">Get Directions ↗</a>
             </div>
           </div>
         </div>
@@ -419,39 +433,82 @@ export function renderHomeView(ctx) {
 }
 
 export function bindHomeView(root, ctx) {
-  // Interactive Signature Trio tabs
+  // Scroll-driven Signature Trio (clicking a tab also scrolls smoothly to that plate!)
+  const track = root.querySelector('.rdh-trio-track');
   const tabs = Array.from(root.querySelectorAll('[data-trio-idx]'));
-  const img = root.querySelector('#trio-img');
+  const imgLayers = Array.from(root.querySelectorAll('[data-trio-img]'));
   const tag = root.querySelector('#trio-tag');
   const name = root.querySelector('#trio-name');
   const price = root.querySelector('#trio-price');
   const timing = root.querySelector('#trio-timing');
   const desc = root.querySelector('#trio-desc');
   const copy = root.querySelector('#trio-copy');
+  const stepNum = root.querySelector('#trio-step-num');
+  const fill = root.querySelector('#trio-progress-fill');
 
-  tabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const i = Number(btn.dataset.trioIdx);
-      const dish = SIGNATURE_TRIO[i];
-      if (!dish) return;
-      tabs.forEach((t) => {
-        const active = t === btn;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      if (img) img.style.opacity = '0';
-      if (copy) copy.style.opacity = '0.2';
+  let currentIdx = 0;
+  const applyDish = (i) => {
+    const dish = SIGNATURE_TRIO[i];
+    if (!dish) return;
+    currentIdx = i;
+    tabs.forEach((t, ti) => {
+      const active = ti === i;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    imgLayers.forEach((img, ii) => img.classList.toggle('is-active', ii === i));
+    if (stepNum) stepNum.textContent = `${dish.idx} / 0${SIGNATURE_TRIO.length}`;
+    if (copy) {
+      copy.classList.add('is-swapping');
       setTimeout(() => {
-        if (img) { img.src = dish.image; img.alt = dish.name; img.style.opacity = '1'; }
         if (tag) tag.textContent = dish.tag;
         if (name) name.textContent = dish.name;
         if (price) price.textContent = dish.price;
         if (timing) timing.textContent = dish.timing;
         if (desc) desc.textContent = dish.desc;
-        if (copy) copy.style.opacity = '1';
-      }, 180);
+        copy.classList.remove('is-swapping');
+      }, 150);
+    }
+  };
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.trioIdx);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (track && window.innerWidth > 767 && !reduced) {
+        const vh = Math.max(window.innerHeight, 600);
+        const trackTop = track.getBoundingClientRect().top + window.scrollY;
+        const scrollable = Math.max(1, track.offsetHeight - vh);
+        const targetProgress = (i + 0.35) / SIGNATURE_TRIO.length;
+        window.scrollTo({ top: trackTop + scrollable * targetProgress, behavior: 'smooth' });
+      } else {
+        applyDish(i);
+      }
     });
   });
+
+  let trioCleanup = () => {};
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (track && !reduced) {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking || window.innerWidth <= 767) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        const vh = Math.max(window.innerHeight, 600);
+        const rect = track.getBoundingClientRect();
+        const scrollable = Math.max(1, track.offsetHeight - vh);
+        const p = Math.min(1, Math.max(0, -rect.top / scrollable));
+        if (fill) fill.style.width = `${(p * 100).toFixed(1)}%`;
+        const idx = Math.min(SIGNATURE_TRIO.length - 1, Math.floor(p * SIGNATURE_TRIO.length));
+        if (idx !== currentIdx) applyDish(idx);
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    trioCleanup = () => window.removeEventListener('scroll', onScroll);
+  }
 
   // Pre-filter menu category when clicking a chapter card
   root.querySelectorAll('[data-jump-cat]').forEach((link) => {
@@ -459,6 +516,8 @@ export function bindHomeView(root, ctx) {
       ctx.menuState.category = link.dataset.jumpCat || 'all';
     });
   });
+
+  return trioCleanup;
 }
 
 export function renderAboutView(ctx) {
@@ -711,8 +770,14 @@ export function renderContactView(ctx) {
           <div data-reveal>
             <dl class="info-list">
               <div>
-                <dt>Address</dt>
-                <dd>${escapeHtml(settings.address)}</dd>
+                <dt>Address &amp; Directions</dt>
+                <dd>
+                  ${escapeHtml(settings.address)}
+                  <div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
+                    <a href="${escapeHtml(settings.maps_url || 'https://maps.app.goo.gl/6GXgKjv6sKGawoWX6')}" target="_blank" rel="noopener noreferrer" class="btn btn--turmeric btn--sm">Open in Google Maps ↗</a>
+                    <span style="font-family:var(--font-body);font-size:0.74rem;letter-spacing:0.08em;color:var(--muted);">15.1171° N, 78.5085° E</span>
+                  </div>
+                </dd>
               </div>
               <div>
                 <dt>Morning Tiffins</dt>

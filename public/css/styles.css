@@ -3422,11 +3422,21 @@ a {
   color: rgba(253, 248, 238, 0.78);
 }
 
-/* 3. Interactive "On The Hot Tawa" Magazine Trio */
-.rdh-trio-section {
+/* 3. Scroll-Driven "On The Hot Tawa" Magazine Trio */
+.rdh-trio-track {
+  position: relative;
+  height: 280vh;
   background: var(--ivory-deep);
-  padding-block: clamp(5rem, 9vw, 8rem);
   border-top: 1px solid var(--ivory-line);
+}
+.rdh-trio-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--header-h-compact) + 1.5rem) 2rem;
+  overflow: hidden;
 }
 .rdh-trio-header {
   display: flex;
@@ -3434,7 +3444,7 @@ a {
   align-items: flex-end;
   gap: 2rem;
   flex-wrap: wrap;
-  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  margin-bottom: clamp(1.5rem, 3.2vw, 2.75rem);
 }
 .rdh-trio-header h2 em {
   font-family: var(--font-editorial);
@@ -3452,7 +3462,7 @@ a {
   background: transparent;
   border: none;
   border-bottom: 1px solid rgba(42, 13, 13, 0.14);
-  padding: 0.6rem 0.25rem;
+  padding: 0.55rem 0.25rem;
   font-family: var(--font-display);
   font-size: 1.02rem;
   color: var(--muted);
@@ -3473,29 +3483,77 @@ a {
 .rdh-trio-tab.is-active {
   color: var(--obsidian);
   border-bottom-color: var(--obsidian);
-  padding-left: 0.5rem;
+  padding-left: 0.55rem;
 }
 .rdh-trio-stage {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
 }
 .rdh-trio-arch-photo {
-  aspect-ratio: 4 / 4.2;
+  position: relative;
+  aspect-ratio: 4 / 3.9;
+  max-height: 60vh;
+  width: 100%;
   border-radius: 260px 260px 4px 4px;
   overflow: hidden;
   border: 1px solid var(--brass-line);
   background: var(--obsidian);
 }
-.rdh-trio-arch-photo img {
+.rdh-trio-img-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.3s ease;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.6s var(--ease-cinematic), transform 0.85s var(--ease-editorial);
+}
+.rdh-trio-img-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
 }
 .rdh-trio-copy {
-  transition: opacity 0.25s ease;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-cinematic);
+}
+.rdh-trio-copy.is-swapping {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.rdh-trio-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rdh-trio-progress-bar {
+  flex: 1;
+  max-width: 180px;
+  height: 2px;
+  background: rgba(42, 13, 13, 0.14);
+  overflow: hidden;
+}
+.rdh-trio-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--obsidian);
+  transition: width 0.08s linear;
+}
+@media (max-width: 767px) {
+  .rdh-trio-track { height: auto; }
+  .rdh-trio-sticky { position: static; min-height: auto; padding-block: 4rem; }
+  .rdh-trio-scroll-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rdh-trio-track { height: auto; }
+  .rdh-trio-sticky { position: static; min-height: auto; padding-block: 4rem; }
 }
 .rdh-trio-name {
   font-family: var(--font-display);
@@ -3793,4 +3851,87 @@ a {
   .chapters-sticky { position: static; height: auto; overflow: visible; }
   .chapters-rail { flex-wrap: wrap; transform: none !important; }
   .chapters-progress { display: none; }
+}
+
+/* ============================================================================
+   25 KM PROXIMITY WELCOME POPUP (Smart Card Members Only)
+   ============================================================================ */
+
+.geo-popup {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1200;
+  width: min(390px, calc(100vw - 2.5rem));
+  background: linear-gradient(145deg, var(--espresso) 0%, var(--obsidian) 100%);
+  color: var(--ivory);
+  border: 1px solid var(--brass);
+  border-top: 3px solid var(--turmeric);
+  border-radius: 6px;
+  padding: 1.25rem 1.35rem 1.35rem;
+  box-shadow: 0 24px 60px -14px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.32s var(--ease-cinematic), transform 0.35s var(--ease-cinematic);
+}
+.geo-popup.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.geo-popup-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.geo-popup-close {
+  background: none;
+  border: 1px solid rgba(253, 248, 238, 0.3);
+  color: var(--ivory);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.geo-popup-close:hover { border-color: var(--turmeric); color: var(--turmeric); }
+.geo-popup-badge {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.65rem;
+  background: rgba(249, 201, 28, 0.16);
+  color: var(--turmeric);
+  border: 1px solid rgba(249, 201, 28, 0.45);
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+.geo-popup-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  margin: 0 0 0.45rem;
+  color: var(--ivory);
+}
+.geo-popup-copy {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(253, 248, 238, 0.84);
+  margin: 0 0 0.55rem;
+}
+.geo-popup-addr {
+  font-size: 0.75rem;
+  color: var(--brass);
+  margin: 0 0 1rem;
+  line-height: 1.45;
+}
+.geo-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }

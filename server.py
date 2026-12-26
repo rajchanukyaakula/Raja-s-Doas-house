@@ -49,7 +49,11 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "brand_name": "Raja's Dosa House",
     "established_year": 2023,
     "location_short": "Allagadda • NH-40 Route to Tirumala",
-    "address": "Main Road, NH-40 Kurnool–Kadapa Highway, Allagadda, Andhra Pradesh 518543",
+    "address": "Kadapa Bypass, NH-40 Kurnool–Kadapa Highway, Allagadda, Nandyal District, Andhra Pradesh 518543",
+    "maps_url": "https://maps.app.goo.gl/6GXgKjv6sKGawoWX6",
+    "latitude": 15.1171254,
+    "longitude": 78.5085331,
+    "geofence_radius_km": 25.0,
     "phone": "",
     "email": "",
     "hours_morning": "6:30 AM – 11:30 AM (Morning Tiffins)",
@@ -165,10 +169,16 @@ def init_db() -> None:
                 """
             )
             for key, value in DEFAULT_SETTINGS.items():
-                conn.execute(
-                    "INSERT OR IGNORE INTO site_settings (key, value) VALUES (?, ?)",
-                    (key, json.dumps(value)),
-                )
+                if key in ("maps_url", "latitude", "longitude", "geofence_radius_km", "address"):
+                    conn.execute(
+                        "INSERT INTO site_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                        (key, json.dumps(value)),
+                    )
+                else:
+                    conn.execute(
+                        "INSERT OR IGNORE INTO site_settings (key, value) VALUES (?, ?)",
+                        (key, json.dumps(value)),
+                    )
             conn.commit()
         finally:
             conn.close()

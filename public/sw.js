@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rdh-shell-v10';
+const CACHE_NAME = 'rdh-shell-v12';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
@@ -9,6 +9,7 @@ const STATIC_ASSETS = [
   '/js/motion.js',
   '/js/api.js',
   '/js/qr.js',
+  '/js/geo.js',
   '/js/views/public.js',
   '/js/views/smartcard.js',
   '/images/hero-dosa.jpg',
